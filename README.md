@@ -1,3 +1,13 @@
+---
+title: SubnetScout
+emoji: 🧭
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # 🧭 SubnetScout — Bittensor Subnet Explorer & Health Analyzer
 
 **Every Bittensor subnet, scored live from the chain.**
