@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SubnetScout — Bittensor Subnet Explorer &amp; Health Analyzer</title>
+<meta name="description" content="Live Bittensor subnet explorer: emissions, pools, validators, tempo and a transparent health score for every subnet — read straight from the chain." />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🧭</span>
+    <div>
+      <h1>SubnetScout</h1>
+      <p class="tagline">Every Bittensor subnet, scored live from the chain.</p>
+    </div>
+  </div>
+  <div class="chain-stats" id="chainStats">
+    <div class="stat"><span class="stat-label">Block</span><span class="stat-value" id="statBlock">…</span></div>
+    <div class="stat"><span class="stat-label">Subnets</span><span class="stat-value" id="statSubnets">…</span></div>
+    <div class="stat"><span class="stat-label">TAO price</span><span class="stat-value" id="statPrice">…</span></div>
+    <div class="stat"><span class="stat-label">Pool reserves</span><span class="stat-value" id="statPools">…</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="card brief-card">
+    <h2>📋 Network Brief</h2>
+    <p id="briefText" class="brief-text">Loading live chain data…</p>
+    <p class="meta" id="briefMeta"></p>
+    <div class="leaders" id="leaders"></div>
+  </section>
+
+  <section class="card" id="detailCard" hidden>
+    <div class="detail-head">
+      <h2 id="detailTitle">Subnet</h2>
+      <button class="ghost-btn" id="detailClose" type="button">✕ Close</button>
+    </div>
+    <p id="detailExplain" class="brief-text"></p>
+    <div class="detail-grid" id="detailGrid"></div>
+    <h3>Health score breakdown</h3>
+    <div id="detailBars"></div>
+  </section>
+
+  <section class="card">
+    <div class="table-head">
+      <h2>🌐 Subnets</h2>
+      <div class="table-controls">
+        <input id="searchBox" type="search" placeholder="Filter by netuid…" aria-label="Filter by netuid" />
+        <label>Sort
+          <select id="sortSelect">
+            <option value="emission">Emission share</option>
+            <option value="health">Health score</option>
+            <option value="pool">Pool size</option>
+            <option value="netuid">Netuid</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="subnetTable">
+        <thead>
+          <tr>
+            <th>#</th><th>Subnet</th><th>Health</th><th>Emission %</th>
+            <th>EMA price (τ)</th><th>Pool (τ)</th><th>Neurons</th>
+            <th>Validators (max)</th><th>Tempo</th><th>Age</th>
+          </tr>
+        </thead>
+        <tbody id="subnetRows">
+          <tr><td colspan="10" class="loading">Loading subnets…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta" id="tableMeta"></p>
+  </section>
+
+  <section class="card about-card">
+    <h2>How the health score works</h2>
+    <p>
+      Each subnet is scored 0–100 from live on-chain data only:
+      <strong>emission weight</strong> (30, its dTAO emission share, which follows the
+      subnet's EMA price), <strong>liquidity</strong> (25, TAO reserve in its pool),
+      <strong>participation</strong> (20, how full the subnet is vs its UID capacity), <strong>validator slots</strong>
+      (15, max validators allowed) and <strong>maturity</strong> (10, age since registration).
+      Emission and liquidity are log-scaled so small subnets aren't crushed by the leaders.
+      The full formula is documented in the project README — no black box, no AI key, no wallet.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>Data: Bittensor chain via the public Finney entrypoint (read-only) · TAO/USD by CoinGecko ·
+     Snapshot cached ~2 min server-side. Not financial advice.</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
